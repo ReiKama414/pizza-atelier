@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dev
+dev-dist
+test-results
+playwright-report
+*.tsbuildinfo
+.relay
+CLAUDE.md
+.claude

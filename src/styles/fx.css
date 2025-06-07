@@ -1,0 +1,390 @@
+/* ---------- motion & effects layer (loaded after app.css) ---------- */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes chipPop {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.28) rotate(-9deg); }
+  70% { transform: scale(0.94) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes editorIn {
+  from { opacity: 0; transform: scaleY(0.82) translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes headerDrop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stageIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes panelIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes logoSpin {
+  from { transform: rotate(-200deg) scale(0.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: 130% 0; }
+  55%, 100% { background-position: -30% 0; }
+}
+@keyframes spot {
+  to { transform: rotate(360deg); }
+}
+@keyframes mote {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: var(--o, 0.5); }
+  100% { transform: translate3d(var(--dx, 20px), -120px, 0) scale(1.1); opacity: 0; }
+}
+@keyframes ovenGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.04); }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 2px #e6a85a); }
+  25% { transform: scale(1.12, 1.2) rotate(-5deg); }
+  50% { transform: scale(0.94, 1.08) rotate(4deg); filter: drop-shadow(0 0 7px #d95743); }
+  75% { transform: scale(1.08, 1.14) rotate(-3deg); }
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(95, 191, 106, 0.7); }
+  100% { box-shadow: 0 0 0 9px rgba(95, 191, 106, 0); }
+}
+@keyframes gloss {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes scoreIn {
+  0% { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(1.25) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  55% { transform: scale(0.95); }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg); }
+  60% { transform: rotate(10deg); }
+}
+@keyframes confetti {
+  0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; }
+  100% { transform: translate3d(var(--cx), 110vh, 0) rotate(var(--cr)); opacity: 0.9; }
+}
+
+/* ---------- smooth theme / state changes ---------- */
+.header,
+.panel,
+.actionbar,
+.stage,
+.btn,
+.seg__btn,
+.tchip,
+.icon-btn,
+.input,
+.recipe,
+.cart__item,
+.editor,
+.details,
+.modal,
+.ticket,
+.stage__chip,
+.stage__reset {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.25s ease,
+    color 0.3s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease,
+    transform 0.18s var(--ease-out);
+}
+
+/* ---------- intro choreography ---------- */
+.header { animation: headerDrop 0.55s var(--ease-out) both; }
+.brand img { animation: logoSpin 0.9s var(--ease-spring) 0.15s both; transition: transform 0.4s var(--ease-spring); }
+.brand:hover img { transform: rotate(20deg) scale(1.12); }
+.header__actions .icon-btn { animation: popIn 0.5s var(--ease-spring) backwards; }
+.header__actions .icon-btn:nth-child(1) { animation-delay: 0.25s; }
+.header__actions .icon-btn:nth-child(2) { animation-delay: 0.32s; }
+.header__actions .icon-btn:nth-child(3) { animation-delay: 0.39s; }
+.stage__square { animation: stageIn 0.8s var(--ease-out) 0.1s both; }
+.panel { animation: panelIn 0.6s ease 0.2s both; }
+.actionbar { animation: rise 0.55s var(--ease-out) 0.35s both; }
+
+/* tab content: staggered rise every time the tab changes */
+.tabpane > .panel__section > section,
+.tabpane > .panel__section > .details,
+.tabpane > .panel__section > .link-btn,
+.tabpane > .panel__section > div,
+.tabpane > .cbar {
+  animation: rise 0.5s var(--ease-out) both;
+}
+.tabpane > .panel__section > :nth-child(1) { animation-delay: 0ms; }
+.tabpane > .panel__section > :nth-child(2) { animation-delay: 60ms; }
+.tabpane > .panel__section > :nth-child(3) { animation-delay: 120ms; }
+.tabpane > .panel__section > :nth-child(4) { animation-delay: 180ms; }
+.tabpane > .panel__section > :nth-child(5) { animation-delay: 240ms; }
+.tabpane > .panel__section > :nth-child(6) { animation-delay: 300ms; }
+.tabpane > .panel__section > :nth-child(n + 7) { animation-delay: 340ms; }
+
+.recipes > li,
+.cart > li,
+.lines > li,
+.ticket__list > li {
+  animation: rise 0.45s var(--ease-out) both;
+}
+.recipes > li:nth-child(2), .cart > li:nth-child(2), .ticket__list > li:nth-child(2) { animation-delay: 50ms; }
+.recipes > li:nth-child(3), .cart > li:nth-child(3), .ticket__list > li:nth-child(3) { animation-delay: 100ms; }
+.recipes > li:nth-child(4), .cart > li:nth-child(4), .ticket__list > li:nth-child(4) { animation-delay: 150ms; }
+.recipes > li:nth-child(n + 5), .cart > li:nth-child(n + 5), .ticket__list > li:nth-child(n + 5) { animation-delay: 200ms; }
+
+.tgrid .tchip { animation: popIn 0.5s var(--ease-spring) backwards; }
+.tgrid > :nth-child(3n + 1) { animation-delay: 0.04s; }
+.tgrid > :nth-child(3n + 2) { animation-delay: 0.09s; }
+.tgrid > :nth-child(3n + 3) { animation-delay: 0.14s; }
+.tgrid > :nth-child(n + 7) { animation-delay: 0.2s; }
+.tgrid > :nth-child(n + 13) { animation-delay: 0.26s; }
+
+/* ---------- interaction feedback ---------- */
+.btn:hover:not(:disabled),
+.seg__btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  border-color: color-mix(in srgb, var(--gold) 60%, var(--line));
+}
+.btn--primary:hover:not(:disabled) {
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.icon-btn:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn:active:not(:disabled),
+.seg__btn:active:not(:disabled),
+.tchip:active,
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.tchip:hover {
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.tchip img { transition: transform 0.3s var(--ease-spring); }
+.tchip:hover img { transform: rotate(-8deg) scale(1.16); }
+.tchip--on img { animation: chipPop 0.5s var(--ease-out); }
+.tchip--sel { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent), 0 8px 22px rgba(0, 0, 0, 0.3); }
+.tchip__badge { animation: rise 0.3s var(--ease-out) both; }
+.editor { transform-origin: top; animation: editorIn 0.3s var(--ease-out) both; }
+.link-btn { transition: color 0.2s, letter-spacing 0.25s var(--ease-out); }
+.link-btn:hover:not(:disabled) { color: var(--accent); letter-spacing: 0.02em; }
+.icon-btn:hover .heart-ic { animation: heartBeat 0.7s ease; }
+.icon-btn:hover .gear-ic { animation: wobble 0.7s ease; }
+
+/* primary call to action: sweeping highlight */
+.btn--cta {
+  background-image: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.34) 50%, transparent 62%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 130% 0;
+  animation: shimmer 4.2s ease-in-out 1.4s infinite;
+}
+
+/* sliding selection pill (segments + tabs) */
+.seg__btn { position: relative; isolation: isolate; }
+.seg__btn[aria-checked='true'] { background: var(--surface-2); border-color: transparent; }
+.seg__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, var(--gold)));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  z-index: -1;
+}
+.seg__label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.tabs__btn { position: relative; border-bottom-color: transparent !important; transition: color 0.25s; }
+.tabs__btn:hover { color: var(--text); }
+.tabs__line {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+/* badges, price, status */
+.badge { animation: popIn 0.45s var(--ease-spring) both; }
+.dot { transition: background-color 0.5s ease; }
+.dot--perfect { animation: ping 1.8s ease-out infinite; }
+.price-pop { display: inline-block; }
+.score { animation: scoreIn 0.7s var(--ease-spring) both; text-shadow: 0 0 24px color-mix(in srgb, var(--gold) 55%, transparent); }
+.done { animation: popIn 0.5s var(--ease-spring) both; }
+.details[open] .lines { animation: rise 0.35s var(--ease-out) both; }
+.details summary { transition: color 0.2s; }
+.details summary:hover { color: var(--gold); }
+
+/* oven */
+.flame { display: inline-flex; color: var(--tomato); }
+.flame--on { animation: flicker 0.9s ease-in-out infinite; transform-origin: 50% 90%; }
+.bake__track { transition: box-shadow 0.4s; }
+.bake__track--running {
+  box-shadow: 0 0 0 1px var(--line), 0 0 16px color-mix(in srgb, var(--tomato) 50%, transparent);
+}
+.bake__track--running::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: gloss 1.6s linear infinite;
+  pointer-events: none;
+}
+.bake__needle { transition: box-shadow 0.3s; box-shadow: 0 0 0 1px var(--bg), 0 0 10px var(--gold); }
+
+/* ---------- stage atmosphere ---------- */
+.stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  margin: -95% 0 0 -95%;
+  background: conic-gradient(from 0deg, transparent 0 18%, rgba(255, 214, 150, 0.1) 25%, transparent 32% 68%, rgba(255, 214, 150, 0.07) 75%, transparent 82%);
+  animation: spot 36s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+:root[data-theme='light'] .stage::before {
+  background: conic-gradient(from 0deg, transparent 0 18%, rgba(255, 255, 255, 0.55) 25%, transparent 32% 68%, rgba(255, 255, 255, 0.35) 75%, transparent 82%);
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 62% at 50% 55%, rgba(255, 120, 40, 0.55), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+:root[data-theme='light'] .stage::after { mix-blend-mode: multiply; background: radial-gradient(70% 62% at 50% 55%, rgba(255, 150, 70, 0.4), transparent 70%); }
+.stage--baking::after { opacity: 1; animation: ovenGlow 1.8s ease-in-out infinite; }
+.stage__square { position: relative; z-index: 1; }
+.stage__chip, .stage__reset, .stage__dev { z-index: 3; }
+.stage__reset { animation: popIn 0.4s var(--ease-spring) both; }
+.stage__reset:hover { border-color: var(--gold); }
+.motes { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.motes span {
+  position: absolute;
+  bottom: -6px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 180, 0.95), rgba(255, 200, 120, 0));
+  opacity: 0;
+  animation: mote var(--d) ease-out var(--delay) infinite;
+}
+:root[data-theme='light'] .motes span { background: radial-gradient(circle, rgba(230, 168, 90, 0.9), rgba(230, 168, 90, 0)); }
+
+/* ---------- overlays ---------- */
+.fly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.confetti { position: fixed; inset: 0; z-index: 75; pointer-events: none; overflow: hidden; }
+.confetti span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--w);
+  height: calc(var(--w) * 1.6);
+  background: var(--c);
+  border-radius: 2px;
+  animation: confetti var(--t) cubic-bezier(0.3, 0.1, 0.5, 1) var(--delay) both;
+}
+.cart-bump { animation: wobble 0.6s ease; }
+.toast { display: inline-flex; align-items: center; gap: 8px; }
+.toast::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+.toast--error::before { background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motes,
+  .stage::before,
+  .stage::after,
+  .confetti { display: none !important; }
+  *, *::before, *::after { animation-iteration-count: 1 !important; }
+}
+
+/* ---------- press ripple (driven by --rx/--ry set in main.tsx) ---------- */
+@property --rr {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes ripple {
+  from { --rr: 0%; opacity: 1; }
+  to { --rr: 160%; opacity: 1; }
+}
+.btn, .seg__btn, .tchip, .icon-btn { position: relative; }
+.rip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(255, 255, 255, 0.32) var(--rr), transparent calc(var(--rr) + 1%));
+  animation: ripple 0.5s ease-out both;
+}
+
+/* cursor-following light on the stage */
+.stage__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(34% 34% at var(--mx, 50%) var(--my, 40%), rgba(255, 214, 150, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.stage:hover .stage__glow { opacity: 1; }
+:root[data-theme='light'] .stage__glow { background: radial-gradient(34% 34% at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.7), transparent 70%); }
+@media (hover: none) { .stage__glow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stage__glow { display: none; } }
+
+.heart-btn--on { color: var(--tomato); border-color: var(--tomato); background: color-mix(in srgb, var(--tomato) 16%, var(--surface-2)); }
+.heart-btn--on svg path { fill: currentColor; }
